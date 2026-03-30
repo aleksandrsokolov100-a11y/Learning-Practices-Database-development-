@@ -1,0 +1,2590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Devart (www.devart.com), SQL document design file -->
+<!-- Modifying this generated file will probably render it invalid -->
+<Document>
+  <Properties>
+    <Type>SQL Document Design</Type>
+    <DatabaseProvider>59f90733-4d68-4fdf-82a7-f0fcbf5460aa</DatabaseProvider>
+    <ProviderVersion>9.2.128.0</ProviderVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+  </Properties>
+  <Connection>
+    <ConnectionModel>
+      <PropertyValue Name="Database">59f90733-4d68-4fdf-82a7-f0fcbf5460aa</PropertyValue>
+      <PropertyValue Name="ConnectionString" xml:space="preserve">User Id=root;Host=localhost;Character Set=compatibility</PropertyValue>
+      <PropertyValue Name="ExecutionTimeout">0</PropertyValue>
+    </ConnectionModel>
+    <Database>practice_db</Database>
+  </Connection>
+  <Views ShowAdditionalViews="False" IsLayoutActiveAttribute="True" MainViewAttribute="Code" MainViewScale="50">
+    <View Name="Design" Visible="False" />
+    <View Name="Code" Active="True" Visible="True">
+      <Data />
+    </View>
+    <View Name="Data" Visible="True" />
+    <View Name="Profiler" Visible="True">
+      <Data>
+        <ProfilerHistory>
+          <ProfilerResult Date="2024-10-17 22:52:31Z" DisplayName="" Duration="0.000824">
+            <SQL>SELECT client_id, COUNT(*) AS count, COUNT(chats.master_id), COUNT(2), COUNT(NULL) 
+FROM chats
+GROUP BY client_id 
+HAVING COUNT(*) &gt; 1;</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>22:52:31 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.0002</duration>
+                  <percentage>24.271843</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000141</duration>
+                  <percentage>17.1116486</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000119</duration>
+                  <percentage>14.4417467</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000093</duration>
+                  <percentage>11.2864075</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000054</duration>
+                  <percentage>6.553398</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000039</duration>
+                  <percentage>4.73300934</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000034</duration>
+                  <percentage>4.12621355</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000024</duration>
+                  <percentage>2.9126215</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000023</duration>
+                  <percentage>2.79126215</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000021</duration>
+                  <percentage>2.54854345</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000018</duration>
+                  <percentage>2.184466</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000017</duration>
+                  <percentage>2.06310678</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000012</duration>
+                  <percentage>1.45631075</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000011</duration>
+                  <percentage>1.3349514</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000011</duration>
+                  <percentage>1.3349514</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000007</duration>
+                  <percentage>0.849514544</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>chats</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>index</type>
+                  <possible_keys>i_chats_client_id</possible_keys>
+                  <key>i_chats_client_id</key>
+                  <key_len>4</key_len>
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>chats1</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>166</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15884</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_next</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>0.649000</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>-1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:09:55Z" DisplayName="" Duration="0.001325">
+            <SQL>SELECT c.*, m.*
+FROM clients c, masters m
+;
+</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:09:55 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000362</duration>
+                  <percentage>27.320755</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000257</duration>
+                  <percentage>19.3962269</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.00019</duration>
+                  <percentage>14.3396225</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000147</duration>
+                  <percentage>11.09434</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000107</duration>
+                  <percentage>8.075472</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000053</duration>
+                  <percentage>4.00000048</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.00005</duration>
+                  <percentage>3.77358484</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000035</duration>
+                  <percentage>2.64150977</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000025</duration>
+                  <percentage>1.88679242</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000022</duration>
+                  <percentage>1.66037738</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.00002</duration>
+                  <percentage>1.509434</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000014</duration>
+                  <percentage>1.05660379</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000013</duration>
+                  <percentage>0.98113215</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000012</duration>
+                  <percentage>0.90566045</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.00001</duration>
+                  <percentage>0.754717</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000008</duration>
+                  <percentage>0.6037736</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>c</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>c2</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>m</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>m3</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>73</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>16216</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>2.499999</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:11:23Z" DisplayName="" Duration="0.001148">
+            <SQL>SELECT c.*, m.*
+FROM clients c, masters m
+WHERE c.fio IN ('C AD', 'C_AA');</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:11:23 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000234</duration>
+                  <percentage>20.3832779</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000201</duration>
+                  <percentage>17.5087128</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000174</duration>
+                  <percentage>15.1567965</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000163</duration>
+                  <percentage>14.1986084</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000109</duration>
+                  <percentage>9.494775</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000053</duration>
+                  <percentage>4.616725</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000049</duration>
+                  <percentage>4.268293</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000032</duration>
+                  <percentage>2.78745675</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000023</duration>
+                  <percentage>2.00348449</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000023</duration>
+                  <percentage>2.00348449</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.00002</duration>
+                  <percentage>1.74216032</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000019</duration>
+                  <percentage>1.65505242</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000014</duration>
+                  <percentage>1.21951234</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000013</duration>
+                  <percentage>1.13240421</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000012</duration>
+                  <percentage>1.04529631</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000009</duration>
+                  <percentage>0.783972263</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>c</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>50</filtered>
+                  <Extra>Using where</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>c2</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>m</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>m3</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>104</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15988</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>1.699500</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:29:24Z" DisplayName="" Duration="0.0009530001">
+            <SQL>SELECT c.fio, m.fio
+FROM clients c, masters m
+WHERE c.fio IN ('C AD', 'C_AA');</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:29:24 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000214</duration>
+                  <percentage>22.4554024</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000171</duration>
+                  <percentage>17.9433365</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.00013</duration>
+                  <percentage>13.6411324</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000128</duration>
+                  <percentage>13.4312687</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000087</duration>
+                  <percentage>9.12906551</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000055</duration>
+                  <percentage>5.771248</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000044</duration>
+                  <percentage>4.61699867</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000024</duration>
+                  <percentage>2.518363</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000018</duration>
+                  <percentage>1.88877213</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000016</duration>
+                  <percentage>1.67890859</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000015</duration>
+                  <percentage>1.57397664</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000014</duration>
+                  <percentage>1.46904492</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000011</duration>
+                  <percentage>1.15424967</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.00001</duration>
+                  <percentage>1.04931784</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.00001</duration>
+                  <percentage>1.04931784</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000006</duration>
+                  <percentage>0.62959075</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>c</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>50</filtered>
+                  <Extra>Using where</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>c2</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>m</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>m3</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>108</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15816</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>1.699259</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:33:18Z" DisplayName="" Duration="0.000815">
+            <SQL>SELECT * FROM chats;</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:33:18 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000172</duration>
+                  <percentage>21.1042957</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000159</duration>
+                  <percentage>19.509203</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000141</duration>
+                  <percentage>17.3006134</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000079</duration>
+                  <percentage>9.693252</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000045</duration>
+                  <percentage>5.52147245</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000044</duration>
+                  <percentage>5.398773</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000034</duration>
+                  <percentage>4.171779</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000032</duration>
+                  <percentage>3.9263804</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000024</duration>
+                  <percentage>2.94478559</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000018</duration>
+                  <percentage>2.208589</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000013</duration>
+                  <percentage>1.595092</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000012</duration>
+                  <percentage>1.4723928</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000012</duration>
+                  <percentage>1.4723928</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000012</duration>
+                  <percentage>1.4723928</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000011</duration>
+                  <percentage>1.3496933</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000007</duration>
+                  <percentage>0.8588958</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>chats</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>chats1</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>48</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15990</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>5</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>0.649000</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>-1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:35:26Z" DisplayName="" Duration="0.001359">
+            <SQL>SELECT clients.fio, chats.topic, masters.fio
+FROM clients 
+     INNER JOIN chats 
+       ON clients.id = chats.client_id
+     INNER JOIN masters
+       ON chats.master_id = masters.id</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:35:26 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000284</duration>
+                  <percentage>20.8977222</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000224</duration>
+                  <percentage>16.48271</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.00021</duration>
+                  <percentage>15.4525394</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000162</duration>
+                  <percentage>11.92053</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.00015</duration>
+                  <percentage>11.037529</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.0001</duration>
+                  <percentage>7.358352</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000039</duration>
+                  <percentage>2.86975718</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000034</duration>
+                  <percentage>2.50183988</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000028</duration>
+                  <percentage>2.06033874</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000028</duration>
+                  <percentage>2.06033874</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000027</duration>
+                  <percentage>1.98675525</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000023</duration>
+                  <percentage>1.6924212</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000015</duration>
+                  <percentage>1.10375285</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000014</duration>
+                  <percentage>1.03016937</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000013</duration>
+                  <percentage>0.9565858</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000008</duration>
+                  <percentage>0.588668168</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>clients</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>clients3</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>chats</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>i_chats_client_id,i_chats_master_id</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>33.33</filtered>
+                  <Extra>Using where; Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>chats4</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>masters</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>eq_ref</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref>practice_db.chats.master_id</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>masters5</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>217</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15939</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>6</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>6</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>12</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>3.366201</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>14</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:38:37Z" DisplayName="" Duration="0.00107">
+            <SQL>SELECT clients.fio, chats.topic, masters.fio
+FROM clients 
+     INNER JOIN chats 
+       ON clients.id = chats.client_id
+     INNER JOIN masters
+       ON chats.master_id = masters.id
+AND NOT EXISTS (SELECT m.id FROM masters m
+  WHERE m.id = '1'
+)</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:38:37 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000272</duration>
+                  <percentage>25.4205666</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000168</duration>
+                  <percentage>15.7009382</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000162</duration>
+                  <percentage>15.1401892</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.00011</duration>
+                  <percentage>10.2803755</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000063</duration>
+                  <percentage>5.88785172</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000054</duration>
+                  <percentage>5.04673</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000053</duration>
+                  <percentage>4.95327234</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000035</duration>
+                  <percentage>3.27102876</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.00003</duration>
+                  <percentage>2.80373883</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000028</duration>
+                  <percentage>2.6168232</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000025</duration>
+                  <percentage>2.336449</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000023</duration>
+                  <percentage>2.14953327</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000016</duration>
+                  <percentage>1.49532747</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000012</duration>
+                  <percentage>1.1214956</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000011</duration>
+                  <percentage>1.02803767</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000008</duration>
+                  <percentage>0.747663736</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table />
+                  <id>1</id>
+                  <select_type>PRIMARY</select_type>
+                  <partitions />
+                  <type />
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows />
+                  <filtered />
+                  <Extra>Impossible WHERE</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>2</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>m</table>
+                  <id>2</id>
+                  <select_type>SUBQUERY</select_type>
+                  <partitions />
+                  <type>const</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref>const</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using index</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>m3</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>284</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15832</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>1.000000</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>-2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:42:36Z" DisplayName="" Duration="0.000332">
+            <SQL>SELECT clients.fio, chats.topic, masters.fio
+FROM clients 
+     INNER JOIN chats 
+       ON clients.id = chats.client_id
+     INNER JOIN masters
+       ON chats.master_id = masters.id
+AND NOT EXISTS (SELECT m.id FROM masters m
+  WHERE m.id = 'M AA'
+)</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:42:36 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000146</duration>
+                  <percentage>43.9759026</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000132</duration>
+                  <percentage>39.7590332</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000027</duration>
+                  <percentage>8.132529</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000018</duration>
+                  <percentage>5.42168665</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000009</duration>
+                  <percentage>2.71084332</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>clients</table>
+                  <id>1</id>
+                  <select_type>PRIMARY</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>clients4</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>chats</table>
+                  <id>1</id>
+                  <select_type>PRIMARY</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>i_chats_client_id,i_chats_master_id</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>33.33</filtered>
+                  <Extra>Using where; Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>chats5</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>masters</table>
+                  <id>1</id>
+                  <select_type>PRIMARY</select_type>
+                  <partitions />
+                  <type>eq_ref</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref>practice_db.chats.master_id</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>masters6</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table />
+                  <id>2</id>
+                  <select_type>SUBQUERY</select_type>
+                  <partitions />
+                  <type />
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows />
+                  <filtered />
+                  <Extra>no matching row in const table</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>7</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>305</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>16115</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_show_warnings</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>7</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>10</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>9</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>12</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>4.366201</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>14</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>2</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:44:31Z" DisplayName="" Duration="0.000365">
+            <SQL>SELECT clients.fio, chats.topic, masters.fio
+FROM clients 
+     INNER JOIN chats 
+       ON clients.id = chats.client_id
+     INNER JOIN masters
+       ON chats.master_id = masters.id
+AND NOT EXISTS (SELECT m.fio FROM masters m
+  WHERE m.fio = 'M AA'
+)</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:44:31 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.0001</duration>
+                  <percentage>27.3972569</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000056</duration>
+                  <percentage>15.3424654</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000052</duration>
+                  <percentage>14.2465744</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.00004</duration>
+                  <percentage>10.9589033</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000019</duration>
+                  <percentage>5.20547867</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000015</duration>
+                  <percentage>4.10958862</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000015</duration>
+                  <percentage>4.10958862</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000015</duration>
+                  <percentage>4.10958862</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000013</duration>
+                  <percentage>3.5616436</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000009</duration>
+                  <percentage>2.46575356</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000009</duration>
+                  <percentage>2.46575356</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000007</duration>
+                  <percentage>1.91780818</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000005</duration>
+                  <percentage>1.36986291</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000004</duration>
+                  <percentage>1.0958904</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000003</duration>
+                  <percentage>0.8219178</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000003</duration>
+                  <percentage>0.8219178</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table />
+                  <id>1</id>
+                  <select_type>PRIMARY</select_type>
+                  <partitions />
+                  <type />
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows />
+                  <filtered />
+                  <Extra>Impossible WHERE</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>2</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>m</table>
+                  <id>2</id>
+                  <select_type>SUBQUERY</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys />
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>25</filtered>
+                  <Extra>Using where</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>m3</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>289</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15833</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>8</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>0.649000</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>-1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>415</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+          <ProfilerResult Date="2024-10-17 23:46:37Z" DisplayName="" Duration="0.001234">
+            <SQL>SELECT clients.fio, chats.topic, masters.fio
+FROM clients 
+     INNER JOIN chats 
+       ON clients.id = chats.client_id
+     INNER JOIN masters
+       ON chats.master_id = masters.id
+AND NOT EXISTS (SELECT null FROM clients c
+  INNER JOIN chats 
+       ON clients.id = chats.client_id
+  INNER JOIN masters
+       ON chats.master_id = masters.id AND masters.fio = 'M AA'
+  -- WHERE m.fio = 'M AA'
+)</SQL>
+            <Properties>
+              <PropertiesRow>
+                <Name>ConnectionString</Name>
+                <Value>User Id=root;Host=localhost;Character Set=compatibility</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ServerVersion</Name>
+                <Value>8.0.40</Value>
+              </PropertiesRow>
+              <PropertiesRow>
+                <Name>ProfilingResultTime</Name>
+                <Value>23:46:37 17.10.2024</Value>
+              </PropertiesRow>
+            </Properties>
+            <Elements>
+              <Element Type="ProfileElement">
+                <ElementRow>
+                  <state>preparing</state>
+                  <duration>0.000333</duration>
+                  <percentage>26.98541</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Opening tables</state>
+                  <duration>0.000313</duration>
+                  <percentage>25.3646641</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>executing</state>
+                  <duration>0.000162</duration>
+                  <percentage>13.1280365</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>starting</state>
+                  <duration>0.000125</duration>
+                  <percentage>10.1296577</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>statistics</state>
+                  <duration>0.000119</duration>
+                  <percentage>9.643434</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>freeing items</state>
+                  <duration>0.000066</duration>
+                  <percentage>5.34845972</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>waiting for handler commit</state>
+                  <duration>0.000021</duration>
+                  <percentage>1.70178246</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>cleaning up</state>
+                  <duration>0.000021</duration>
+                  <percentage>1.70178246</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>checking permissions</state>
+                  <duration>0.000018</duration>
+                  <percentage>1.45867085</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>optimizing</state>
+                  <duration>0.000014</duration>
+                  <percentage>1.13452172</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>closing tables</state>
+                  <duration>0.000012</duration>
+                  <percentage>0.972447157</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>System lock</state>
+                  <duration>0.000009</duration>
+                  <percentage>0.7293354</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>init</state>
+                  <duration>0.000008</duration>
+                  <percentage>0.648298144</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>Executing hook on transaction </state>
+                  <duration>0.000005</duration>
+                  <percentage>0.405186325</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>end</state>
+                  <duration>0.000005</duration>
+                  <percentage>0.405186325</percentage>
+                </ElementRow>
+                <ElementRow>
+                  <state>query end</state>
+                  <duration>0.000003</duration>
+                  <percentage>0.243111789</percentage>
+                </ElementRow>
+              </Element>
+              <Element Type="ExecutionPlan">
+                <ElementRow>
+                  <table>clients</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>clients7</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>&lt;subquery2&gt;</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>eq_ref</type>
+                  <possible_keys>&lt;auto_distinct_key&gt;</possible_keys>
+                  <key>&lt;auto_distinct_key&gt;</key>
+                  <key_len>5</key_len>
+                  <ref>practice_db.clients.id</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using where; Not exists</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>&lt;subquery2&gt;8</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>chats</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>i_chats_client_id,i_chats_master_id</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>33.33</filtered>
+                  <Extra>Using where; Using join buffer (hash join)</Extra>
+                  <ParentField>1</ParentField>
+                  <KeyField>chats9</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>masters</table>
+                  <id>1</id>
+                  <select_type>SIMPLE</select_type>
+                  <partitions />
+                  <type>eq_ref</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref>practice_db.chats.master_id</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra />
+                  <ParentField>1</ParentField>
+                  <KeyField>masters10</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>c</table>
+                  <id>2</id>
+                  <select_type>MATERIALIZED</select_type>
+                  <partitions />
+                  <type>index</type>
+                  <possible_keys />
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using index</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>c11</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>chats</table>
+                  <id>2</id>
+                  <select_type>MATERIALIZED</select_type>
+                  <partitions />
+                  <type>ALL</type>
+                  <possible_keys>i_chats_client_id,i_chats_master_id</possible_keys>
+                  <key />
+                  <key_len />
+                  <ref />
+                  <rows>4</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using join buffer (hash join)</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>chats12</KeyField>
+                </ElementRow>
+                <ElementRow>
+                  <table>masters</table>
+                  <id>2</id>
+                  <select_type>MATERIALIZED</select_type>
+                  <partitions />
+                  <type>eq_ref</type>
+                  <possible_keys>PRIMARY</possible_keys>
+                  <key>PRIMARY</key>
+                  <key_len>4</key_len>
+                  <ref>practice_db.chats.master_id</ref>
+                  <rows>1</rows>
+                  <filtered>100</filtered>
+                  <Extra>Using where</Extra>
+                  <ParentField>2</ParentField>
+                  <KeyField>masters13</KeyField>
+                </ElementRow>
+              </Element>
+              <Element Type="Status">
+                <ElementRow>
+                  <Variable_name>Bytes_received</Variable_name>
+                  <Value>439</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Bytes_sent</Variable_name>
+                  <Value>15915</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Com_select</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Created_tmp_tables</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_commit</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_external_lock</Variable_name>
+                  <Value>12</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_first</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_key</Variable_name>
+                  <Value>15</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_next</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_read_rnd_next</Variable_name>
+                  <Value>15</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Handler_write</Variable_name>
+                  <Value>4</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_data</Variable_name>
+                  <Value>2131</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_pages_free</Variable_name>
+                  <Value>6030</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_buffer_pool_read_requests</Variable_name>
+                  <Value>15</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Innodb_rows_read</Variable_name>
+                  <Value>23</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_cost</Variable_name>
+                  <Value>11.466952</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Last_query_partial_plans</Variable_name>
+                  <Value>86</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_files</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Open_tables</Variable_name>
+                  <Value>416</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Opened_tables</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Queries</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Questions</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_full_join</Variable_name>
+                  <Value>3</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Select_scan</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_locks_immediate</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>true</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_hits</Variable_name>
+                  <Value>5</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+                <ElementRow>
+                  <Variable_name>Table_open_cache_misses</Variable_name>
+                  <Value>1</Value>
+                  <StatusGlobal>false</StatusGlobal>
+                </ElementRow>
+              </Element>
+            </Elements>
+          </ProfilerResult>
+        </ProfilerHistory>
+      </Data>
+    </View>
+    <View Name="PivotGrid" Visible="False" />
+  </Views>
+</Document>
